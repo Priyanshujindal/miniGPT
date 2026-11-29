@@ -190,10 +190,11 @@ class ModelService:
                     response_text = "I am processing your question based on my knowledge."
                 return response_text, model_name
 
-            except torch.cuda.OutOfMemoryError as oom_err:
-                if torch.cuda.is_available():
+            except RuntimeError as run_err:
+                if "out of memory" in str(run_err).lower() and self.device and self.device.type == "cuda":
                     torch.cuda.empty_cache()
-                raise RuntimeError("CUDA Out of Memory during generation.") from oom_err
+                    raise RuntimeError("CUDA Out of Memory during generation.") from run_err
+                raise
 
         elif use_v4_large or (self.model_v4_large is not None and not use_v5):
             model = self.model_v4_large
@@ -240,10 +241,11 @@ class ModelService:
                     response_text = "I am not sure how to answer that yet."
                 return response_text, model_name
 
-            except torch.cuda.OutOfMemoryError as oom_err:
-                if torch.cuda.is_available():
+            except RuntimeError as run_err:
+                if "out of memory" in str(run_err).lower() and self.device and self.device.type == "cuda":
                     torch.cuda.empty_cache()
-                raise RuntimeError("CUDA Out of Memory during generation.") from oom_err
+                    raise RuntimeError("CUDA Out of Memory during generation.") from run_err
+                raise
 
         elif req_ver in ["v4_base", "v4"] and self.model_v4 is not None:
             # MiniGPT V4-Base (3.7M)

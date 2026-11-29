@@ -1,4 +1,5 @@
 
+import os
 from pathlib import Path
 import torch
 
@@ -49,8 +50,10 @@ LOG_INTERVAL = 20
 
 USE_AMP = True
 
-DEVICE = torch.device(
-    "cuda" if torch.cuda.is_available() else "cpu"
+DEVICE = (
+    torch.device("cpu")
+    if os.getenv("FORCE_CPU", "false").lower() in ("1", "true", "yes")
+    else torch.device("cuda" if torch.cuda.is_available() else "cpu")
 )
 
 print(f"V3 training device: {DEVICE}")

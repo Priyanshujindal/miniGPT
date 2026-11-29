@@ -4,6 +4,7 @@ Stage 1: Pretraining on Simple English Wikipedia (~250MB clean factual corpus)
 Stage 2: Instruction Fine-Tuning (SFT) on 50,000+ conversation dialogues
 """
 
+import os
 from pathlib import Path
 import torch
 
@@ -81,4 +82,8 @@ SFT_LOG_INTERVAL = 25
 
 GRAD_CLIP = 1.0
 USE_AMP = True
-DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+DEVICE = (
+    torch.device("cpu")
+    if os.getenv("FORCE_CPU", "false").lower() in ("1", "true", "yes")
+    else torch.device("cuda" if torch.cuda.is_available() else "cpu")
+)

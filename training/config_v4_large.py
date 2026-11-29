@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 import torch
 
@@ -56,4 +57,8 @@ SAVE_INTERVAL = 500
 MAX_STEPS = 5000          # 5,000 steps * 32 effective batch = 160,000 sequences
 USE_AMP = True
 
-DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+DEVICE = (
+    torch.device("cpu")
+    if os.getenv("FORCE_CPU", "false").lower() in ("1", "true", "yes")
+    else torch.device("cuda" if torch.cuda.is_available() else "cpu")
+)

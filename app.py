@@ -10,8 +10,9 @@ import sys
 import traceback
 from pathlib import Path
 
-# Ensure V5-only lightweight deployment mode
+# Ensure V5-only lightweight deployment mode on CPU (avoids ZeroGPU CUDA init & quota)
 os.environ.setdefault("DEPLOY_V5_ONLY", "true")
+os.environ.setdefault("FORCE_CPU", "true")
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 if str(PROJECT_ROOT) not in sys.path:
