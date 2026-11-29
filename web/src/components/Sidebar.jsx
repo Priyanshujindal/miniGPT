@@ -66,7 +66,7 @@ export default function Sidebar({
               </div>
               <div className="flex flex-col">
                 <span className="font-bold text-sm tracking-tight text-neutral-100 flex items-center gap-1.5">
-                  MiniGPT <span className="text-[10px] font-mono px-1 py-0.2 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">V3</span>
+                  MiniGPT <span className="text-[10px] font-mono px-1 py-0.2 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">V5</span>
                 </span>
                 <span className="text-[11px] text-neutral-500">Local Transformer</span>
               </div>
@@ -89,7 +89,7 @@ export default function Sidebar({
             >
               <div className="flex items-center gap-2">
                 <Plus className="w-4 h-4 text-emerald-400 group-hover:scale-110 transition-transform" />
-                <span>New Story / Chat</span>
+                <span>New Chat</span>
               </div>
               <kbd className="text-[10px] font-mono text-neutral-500 px-1.5 py-0.5 rounded bg-neutral-800/80">
                 Alt+N
@@ -158,13 +158,13 @@ export default function Sidebar({
                 </span>
               </div>
               <div className="grid grid-cols-2 gap-1 text-[10px] text-neutral-400 pt-0.5">
-                <div>Layers: <span className="text-neutral-200 font-mono">4</span></div>
-                <div>Heads: <span className="text-neutral-200 font-mono">4</span></div>
-                <div>Embed: <span className="text-neutral-200 font-mono">256</span></div>
-                <div>Ctx: <span className="text-neutral-200 font-mono">128</span></div>
+                <div>Layers: <span className="text-neutral-200 font-mono">10</span></div>
+                <div>Heads: <span className="text-neutral-200 font-mono">8</span></div>
+                <div>Embed: <span className="text-neutral-200 font-mono">512</span></div>
+                <div>Ctx: <span className="text-neutral-200 font-mono">256</span></div>
               </div>
               <div className="text-[10px] text-neutral-500 pt-1 border-t border-neutral-800/60 truncate">
-                Weights: checkpoints_tokenizer_v3/best.pt
+                Weights: checkpoints_tokenizer_v5/sft/best.pt
               </div>
             </div>
           </div>

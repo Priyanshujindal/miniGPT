@@ -39,7 +39,7 @@ export default function MessageComposer({
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
-          placeholder="Message MiniGPT V3 (e.g., 'Once upon a time...')"
+          placeholder="Message MiniGPT V5 (e.g., 'What is Python?')"
           rows={1}
           disabled={isGenerating}
           className="w-full resize-none bg-transparent px-4 pt-3.5 pb-10 text-sm text-neutral-100 placeholder:text-neutral-500 focus:outline-none disabled:opacity-50 min-h-[52px] max-h-[180px]"
@@ -85,7 +85,7 @@ export default function MessageComposer({
 
       <div className="flex items-center justify-between px-2 pt-2 text-[11px] text-neutral-500">
         <span>Press <kbd className="px-1 py-0.5 rounded bg-neutral-800/80 text-neutral-400 font-mono text-[10px]">Enter</kbd> to send, <kbd className="px-1 py-0.5 rounded bg-neutral-800/80 text-neutral-400 font-mono text-[10px]">Shift+Enter</kbd> for new line</span>
-        <span className="font-mono">MiniGPT V3 • TinyStories</span>
+        <span className="font-mono">MiniGPT V5 • 35.85M Foundation</span>
       </div>
     </div>
   );

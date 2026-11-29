@@ -1,12 +1,15 @@
 /**
- * API Service for MiniGPT V3 Backend
- * Communicates with FastAPI server at http://localhost:8000 (proxied via Vite /api in dev).
+ * API Service for MiniGPT V5 Backend
+ * Uses VITE_API_URL in production (Vercel) and falls back to '/api' proxy in local dev.
  */
 
-const API_BASE = '/api';
+const RAW_API_URL = import.meta.env.VITE_API_URL?.trim().replace(/\/+$/, '');
+const API_BASE = RAW_API_URL
+  ? (RAW_API_URL.endsWith('/api') ? RAW_API_URL : `${RAW_API_URL}/api`)
+  : '/api';
 
 /**
- * Fetch health status of the backend and V3 model
+ * Fetch health status of the backend and V5 model
  */
 export async function getHealthStatus() {
   try {
@@ -33,7 +36,7 @@ export async function getHealthStatus() {
 }
 
 /**
- * Send a prompt to MiniGPT V3 for autoregressive text generation
+ * Send a prompt to MiniGPT V5 for autoregressive text generation
  *
  * @param {Object} params
  * @param {string} params.message
@@ -44,7 +47,7 @@ export async function getHealthStatus() {
  */
 export async function generateCompletion({
   message,
-  model_version = 'v4',
+  model_version = 'v5',
   max_new_tokens = 80,
   temperature = 0.7,
   top_k = 40,
@@ -91,7 +94,7 @@ export async function generateCompletion({
     return {
       success: true,
       response: data.response,
-      model: data.model || 'MiniGPT V3',
+      model: data.model || 'MiniGPT V5',
     };
   } catch (error) {
     return {

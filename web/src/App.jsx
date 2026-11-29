@@ -33,10 +33,10 @@ export default function App() {
     setIsCheckingBackend(false);
   };
 
-  // Ensure default model_version is explicitly v4 if upgraded from older localStorage
+  // Ensure model_version is always v5 if upgraded from older localStorage
   useEffect(() => {
-    if (!settings?.model_version) {
-      setSettings((prev) => ({ ...DEFAULT_SETTINGS, ...prev, model_version: 'v4' }));
+    if (settings?.model_version !== 'v5') {
+      setSettings((prev) => ({ ...DEFAULT_SETTINGS, ...prev, model_version: 'v5' }));
     }
   }, [settings]);
 
@@ -75,7 +75,7 @@ export default function App() {
   const handleNewChat = () => {
     const newChat = {
       id: `chat_${Date.now()}`,
-      title: 'New Story',
+      title: 'New Chat',
       createdAt: new Date().toISOString(),
       messages: [],
     };
@@ -139,7 +139,7 @@ export default function App() {
     // Call backend API
     const result = await generateCompletion({
       message: promptToSend,
-      model_version: settings.model_version || 'v4',
+      model_version: 'v5',
       max_new_tokens: settings.max_new_tokens,
       temperature: settings.temperature,
       top_k: settings.top_k,
@@ -194,7 +194,7 @@ export default function App() {
 
     const result = await generateCompletion({
       message: lastUserMessage.content,
-      model_version: settings.model_version || 'v4',
+      model_version: 'v5',
       max_new_tokens: settings.max_new_tokens,
       temperature: settings.temperature,
       top_k: settings.top_k,
@@ -263,14 +263,10 @@ export default function App() {
 
             <div className="flex items-center gap-2">
               <span className="font-semibold text-sm text-neutral-200">
-                {currentChat?.title || (settings.model_version === 'v3' ? 'MiniGPT V3' : 'MiniGPT V4')}
+                {currentChat?.title || 'MiniGPT V5'}
               </span>
-              <span className={`text-[10px] font-mono px-2 py-0.5 rounded border transition-colors ${
-                settings.model_version === 'v3'
-                  ? 'bg-neutral-800 text-neutral-400 border-neutral-700/50'
-                  : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
-              }`}>
-                {settings.model_version === 'v3' ? 'V3 Storyteller' : 'V4 Assistant'}
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded border bg-emerald-500/10 text-emerald-400 border-emerald-500/30">
+                V5 (35.85M)
               </span>
             </div>
           </div>
@@ -297,7 +293,6 @@ export default function App() {
         <main className="flex-1 overflow-y-auto flex flex-col">
           {messages.length === 0 ? (
             <WelcomeScreen
-              modelVersion={settings.model_version || 'v4'}
               onSelectPrompt={(prompt) => handleSendMessage(prompt)}
             />
           ) : (
@@ -325,7 +320,7 @@ export default function App() {
                     </div>
                     <div className="flex items-center gap-2 text-xs text-neutral-400 pt-1.5">
                       <Loader2 className="w-3.5 h-3.5 animate-spin text-emerald-400" />
-                      <span>MiniGPT V3 is generating tokens autoregressively...</span>
+                      <span>MiniGPT V5 is generating tokens autoregressively...</span>
                     </div>
                   </div>
                 </div>

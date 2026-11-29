@@ -1,0 +1,11 @@
+{
+  "dataset_name": "MiniGPT-V4-Large-Conversations",
+  "total_samples": 50986,
+  "train_samples": 48437,
+  "val_samples": 2549,
+  "sources": [
+    "Stanford Alpaca (52k)",
+    "Conversational Chit-Chat & Greetings Pack"
+  ],
+  "max_context_length": 256
+}

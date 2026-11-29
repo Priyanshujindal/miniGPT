@@ -12,7 +12,7 @@ export default function ConnectionBanner({ backendStatus, onRetry, isChecking })
           <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
         </span>
         <span className="hidden sm:inline font-medium text-neutral-300">
-          MiniGPT V3 Online
+          MiniGPT V5 Online
         </span>
         <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-neutral-800 text-neutral-300 border border-neutral-700/60">
           {backendStatus.data.device || 'CUDA'}

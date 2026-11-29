@@ -1,7 +1,7 @@
 import React from 'react';
-import { Sparkles, BookOpen, Compass, Heart, Box, Bot, HelpCircle, Code, Calculator, MessageSquare } from 'lucide-react';
+import { Bot, HelpCircle, Code, Calculator, MessageSquare } from 'lucide-react';
 
-const SUGGESTIONS_V4 = [
+const SUGGESTIONS_V5 = [
   {
     icon: HelpCircle,
     title: 'General Knowledge',
@@ -11,7 +11,7 @@ const SUGGESTIONS_V4 = [
   {
     icon: MessageSquare,
     title: 'Everyday Conversation',
-    prompt: 'I am feeling happy today.',
+    prompt: 'Hello! How are you today?',
     description: 'Conversational assistant responses',
   },
   {
@@ -23,42 +23,12 @@ const SUGGESTIONS_V4 = [
   {
     icon: Code,
     title: 'Programming Concepts',
-    prompt: 'What is the difference between = and == in Python?',
-    description: 'Technical syntax explanation',
+    prompt: 'Write a python function to add two numbers.',
+    description: 'Technical code & syntax explanation',
   },
 ];
 
-const SUGGESTIONS_V3 = [
-  {
-    icon: BookOpen,
-    title: 'A Little Boy',
-    prompt: 'Write a short story about a little boy.',
-    description: 'A tale of curiosity and adventure',
-  },
-  {
-    icon: Compass,
-    title: 'Mysterious Forest',
-    prompt: 'A dog discovers a mysterious forest.',
-    description: 'Exploration through ancient woods',
-  },
-  {
-    icon: Heart,
-    title: 'Story About Friendship',
-    prompt: 'Write a story about friendship.',
-    description: 'Heartwarming bond between companions',
-  },
-  {
-    icon: Box,
-    title: 'The Magical Box',
-    prompt: 'A little girl finds a magical box.',
-    description: 'A discovery with an unexpected surprise',
-  },
-];
-
-export default function WelcomeScreen({ onSelectPrompt, modelVersion = 'v4' }) {
-  const isV4 = modelVersion === 'v4';
-  const suggestions = isV4 ? SUGGESTIONS_V4 : SUGGESTIONS_V3;
-
+export default function WelcomeScreen({ onSelectPrompt }) {
   return (
     <div className="flex-1 flex flex-col items-center justify-center p-6 text-center max-w-2xl mx-auto my-auto select-none">
       {/* Icon Badge */}
@@ -69,25 +39,23 @@ export default function WelcomeScreen({ onSelectPrompt, modelVersion = 'v4' }) {
         <div className="absolute -top-1 -right-1 flex h-4 w-4">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-40"></span>
           <span className="relative inline-flex rounded-full h-4 w-4 bg-emerald-500 text-[9px] font-bold text-black items-center justify-center">
-            {isV4 ? '4' : '3'}
+            5
           </span>
         </div>
       </div>
 
       {/* Main Title */}
       <h1 className="text-2xl font-bold tracking-tight text-neutral-100 sm:text-3xl mb-2">
-        MiniGPT <span className="text-emerald-400 font-mono">{isV4 ? 'V4' : 'V3'}</span>
+        MiniGPT <span className="text-emerald-400 font-mono">V5</span>
       </h1>
 
       <p className="text-sm text-neutral-400 max-w-md leading-relaxed mb-8">
-        {isV4
-          ? 'Instruction-tuned 3.72M parameter conversational language model. Ask a question or choose an example below.'
-          : 'Custom 4-layer autoregressive GPT transformer trained on TinyStories. Enter a prompt to generate stories.'}
+        Foundation 35.85M parameter model pretrained on Simple English Wikipedia (~80M tokens) with 8,192 Byte-Level BPE vocab and instruction fine-tuned on 50,000+ dialogues.
       </p>
 
       {/* Suggested Prompts Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full text-left">
-        {suggestions.map((item, idx) => {
+        {SUGGESTIONS_V5.map((item, idx) => {
           const Icon = item.icon;
           return (
             <button
@@ -113,14 +81,20 @@ export default function WelcomeScreen({ onSelectPrompt, modelVersion = 'v4' }) {
 
       {/* Architecture Specs Pill */}
       <div className="mt-8 flex flex-wrap items-center justify-center gap-2 text-[11px] text-neutral-500">
-        <span className="px-2 py-0.5 rounded-md bg-neutral-900 border border-neutral-800">256 Dim</span>
-        <span>•</span>
-        <span className="px-2 py-0.5 rounded-md bg-neutral-900 border border-neutral-800">4 Layers / 4 Heads</span>
-        <span>•</span>
-        <span className="px-2 py-0.5 rounded-md bg-neutral-900 border border-neutral-800">128 Context Window</span>
+        <span className="px-2 py-0.5 rounded-md bg-neutral-900 border border-neutral-800">
+          512 Dim
+        </span>
         <span>•</span>
         <span className="px-2 py-0.5 rounded-md bg-neutral-900 border border-neutral-800">
-          {isV4 ? '2053 Vocab (Conversational)' : '2049 Vocab (BPE)'}
+          10 Layers / 8 Heads
+        </span>
+        <span>•</span>
+        <span className="px-2 py-0.5 rounded-md bg-neutral-900 border border-neutral-800">
+          256 Context Window
+        </span>
+        <span>•</span>
+        <span className="px-2 py-0.5 rounded-md bg-neutral-900 border border-neutral-800">
+          8192 Vocab (BPE)
         </span>
       </div>
     </div>

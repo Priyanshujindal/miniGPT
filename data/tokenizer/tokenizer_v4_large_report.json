@@ -1,0 +1,12 @@
+{
+  "target_vocab_size": 4096,
+  "actual_vocab_size": 4096,
+  "special_tokens": {
+    "<|end|>": 0,
+    "<|system|>": 1,
+    "<|user|>": 2,
+    "<|assistant|>": 3,
+    "<|endofturn|>": 4
+  },
+  "roundtrip_test": "PASSED"
+}

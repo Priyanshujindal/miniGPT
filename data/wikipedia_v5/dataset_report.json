@@ -1,0 +1,9 @@
+{
+  "dataset_name": "Simple-English-Wikipedia-V5",
+  "total_articles": 241787,
+  "train_articles": 236787,
+  "val_articles": 5000,
+  "train_bytes_approx": 263524340,
+  "val_bytes_approx": 3199020,
+  "delimiter": "<|endoftext|>"
+}

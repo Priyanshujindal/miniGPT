@@ -21,9 +21,9 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="MiniGPT V3 API",
-    description="Backend API for interacting with the locally trained MiniGPT V3 language model.",
-    version="3.0.0",
+    title="MiniGPT V5 API",
+    description="Backend API for interacting with the from-scratch MiniGPT V5 (35.85M) language model.",
+    version="5.0.0",
     lifespan=lifespan,
 )
 
@@ -64,7 +64,7 @@ async def chat(request: ChatRequest):
     try:
         generated_text, model_name = await model_service.generate_text(
             prompt=request.message,
-            model_version=request.model_version or "v4",
+            model_version=request.model_version or "v5",
             max_new_tokens=request.max_new_tokens,
             temperature=request.temperature,
             top_k=request.top_k,

@@ -2,8 +2,8 @@ import React from 'react';
 import { X, RotateCcw, Sliders, Cpu, Info } from 'lucide-react';
 
 export const DEFAULT_SETTINGS = {
-  model_version: 'v4',
-  temperature: 0.7,
+  model_version: 'v5',
+  temperature: 0.6,
   max_new_tokens: 80,
   top_k: 40,
   repetition_penalty: 1.15,
@@ -33,7 +33,7 @@ export default function SettingsModal({ isOpen, onClose, settings, onSave, onRes
             </div>
             <div>
               <h2 className="text-sm font-semibold text-neutral-100">Generation Parameters</h2>
-              <p className="text-xs text-neutral-400">MiniGPT V3 Autoregressive Sampling</p>
+              <p className="text-xs text-neutral-400">MiniGPT V5 Autoregressive Sampling</p>
             </div>
           </div>
           <button
@@ -46,50 +46,27 @@ export default function SettingsModal({ isOpen, onClose, settings, onSave, onRes
 
         {/* Sliders body */}
         <div className="p-5 space-y-5 overflow-y-auto max-h-[75vh]">
-          {/* Model Selector */}
+          {/* Active Model Info */}
           <div className="space-y-2">
             <div className="flex items-center justify-between text-xs">
               <div className="flex items-center gap-2 text-neutral-300 font-medium">
                 <Cpu className="w-4 h-4 text-emerald-400" />
-                <span>Target Model Architecture</span>
+                <span>Model Architecture</span>
               </div>
-              <span className="text-[11px] text-neutral-400 font-mono">
-                {settings.model_version === 'v4' ? '2053 Vocab' : '2049 Vocab'}
+              <span className="text-[11px] text-emerald-400 font-mono">
+                35.85M • Wiki+SFT
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-2 p-1 bg-neutral-900/90 border border-neutral-800 rounded-xl">
-              <button
-                type="button"
-                onClick={() => handleChange('model_version', 'v4')}
-                className={`flex flex-col items-center justify-center py-2 px-3 rounded-lg text-xs font-medium transition-all ${
-                  settings.model_version === 'v4' || !settings.model_version
-                    ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shadow-sm'
-                    : 'text-neutral-400 hover:text-neutral-200 hover:bg-neutral-800/50'
-                }`}
-              >
-                <span className="font-semibold">MiniGPT V4</span>
-                <span className="text-[10px] text-neutral-400">Conversational Q&A</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleChange('model_version', 'v3')}
-                className={`flex flex-col items-center justify-center py-2 px-3 rounded-lg text-xs font-medium transition-all ${
-                  settings.model_version === 'v3'
-                    ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shadow-sm'
-                    : 'text-neutral-400 hover:text-neutral-200 hover:bg-neutral-800/50'
-                }`}
-              >
-                <span className="font-semibold">MiniGPT V3</span>
-                <span className="text-[10px] text-neutral-400">TinyStories Storyteller</span>
-              </button>
+            <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-between">
+              <div>
+                <div className="text-xs font-semibold text-emerald-300">MiniGPT V5</div>
+                <div className="text-[11px] text-neutral-400">10 Layers • 8 Heads • 512 Dim • 256 Context</div>
+              </div>
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                Active
+              </span>
             </div>
-            <p className="text-[11px] text-neutral-400">
-              {settings.model_version === 'v4' || !settings.model_version
-                ? 'MiniGPT V4 is instruction-tuned with dedicated conversational tokens to answer questions and follow prompts.'
-                : 'MiniGPT V3 generates continuous creative children stories from prompts.'}
-            </p>
           </div>
 
           {/* Temperature */}
@@ -175,7 +152,7 @@ export default function SettingsModal({ isOpen, onClose, settings, onSave, onRes
           <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 flex gap-2.5 text-xs text-amber-300">
             <Info className="w-4 h-4 shrink-0 text-amber-400 mt-0.5" />
             <p className="leading-relaxed text-[11px]">
-              MiniGPT V3 was trained on the TinyStories dataset. Temperature between 0.7–0.9 and repetition penalty around 1.15 produce the most coherent stories.
+              MiniGPT V5 (35.85M params) was pretrained on Simple English Wikipedia and fine-tuned on 50,000+ dialogues. Temperature around 0.5–0.7 and repetition penalty around 1.15 produce balanced, coherent responses.
             </p>
           </div>
         </div>

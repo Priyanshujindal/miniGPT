@@ -26,3 +26,18 @@ pnpm-debug.log*
 # OS files
 .DS_Store
 Thumbs.db
+
+# Large training datasets (>100 MB / raw corpora)
+data/wikipedia_v5/*.txt
+data/wikipedia_v5/*.bin
+data/conversations_v4_large/*.json
+data/conversations_v4_large/*.jsonl
+!data/conversations_v4_large/dataset_report.json
+data/raw/
+data/processed/
+
+# Large training checkpoints (keep only lightweight v5_inference.pt for deployment)
+checkpoints_tokenizer_v4_large/*.pt
+checkpoints_tokenizer_v5/pretrain/*.pt
+checkpoints_tokenizer_v5/sft/best.pt
+checkpoints_tokenizer_v5/sft/latest.pt

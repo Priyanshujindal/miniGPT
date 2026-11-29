@@ -1,0 +1,7 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+numpy
+tokenizers>=0.21.0,<1.0
+fastapi>=0.115.0
+uvicorn[standard]
+pydantic>=2.0

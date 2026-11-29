@@ -5,8 +5,8 @@ from typing import Optional
 class ChatRequest(BaseModel):
     message: str = Field(..., description="Prompt text to continue from")
     model_version: Optional[str] = Field(
-        default="v4",
-        description="Target model version: 'v4' (Conversational Assistant) or 'v3' (Story Generator)",
+        default="v5",
+        description="Target model version: 'v5' (35.8M Wikipedia + SFT), 'v4_large' (12.3M parameters), 'v4' (3.7M transfer), or 'v3' (Storyteller)",
     )
     max_new_tokens: int = Field(
         default=100,
@@ -44,7 +44,7 @@ class ChatRequest(BaseModel):
 
 class ChatResponse(BaseModel):
     response: str
-    model: str = "MiniGPT V3"
+    model: str = "MiniGPT V5"
 
 
 class HealthResponse(BaseModel):
