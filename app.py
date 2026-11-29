@@ -72,5 +72,9 @@ if __name__ == "__main__":
     # Launch via Gradio (handles ZeroGPU + port binding automatically)
     launched = demo.launch(server_name="0.0.0.0", prevent_thread_lock=True)
     gradio_app = getattr(demo, "app", None) or launched[0]
-    gradio_app.include_router(fastapi_app.router)
+
+    # Prepend FastAPI /api/* routes BEFORE Gradio's catch-all SPA route
+    api_routes = [r for r in fastapi_app.router.routes if getattr(r, "path", "").startswith("/api")]
+    gradio_app.router.routes = api_routes + list(gradio_app.router.routes)
+
     demo.block_thread()
