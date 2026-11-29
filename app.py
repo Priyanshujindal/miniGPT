@@ -7,6 +7,7 @@ Exposes /gradio_api/call/gradio_chat for the Vercel React frontend.
 
 import os
 import sys
+import traceback
 from pathlib import Path
 
 # Ensure V5-only lightweight deployment mode
@@ -27,7 +28,6 @@ except ImportError:
             return fn if fn is not None else (lambda f: f)
     spaces = _DummySpaces()
 
-from api.main import app as fastapi_app
 from api.model_service import model_service
 
 # Load MiniGPT V5 once at startup on CPU
@@ -50,17 +50,21 @@ async def gradio_chat(
 ):
     if not message or not message.strip():
         return "Please enter a prompt."
-    if not model_service.is_loaded:
-        model_service.load()
-    response_text, _ = await model_service.generate_text(
-        prompt=message.strip(),
-        model_version="v5",
-        max_new_tokens=int(max_new_tokens),
-        temperature=float(temperature),
-        top_k=int(top_k),
-        repetition_penalty=float(repetition_penalty),
-    )
-    return response_text
+    try:
+        if not model_service.is_loaded:
+            model_service.load()
+        response_text, _ = await model_service.generate_text(
+            prompt=message.strip(),
+            model_version="v5",
+            max_new_tokens=int(max_new_tokens),
+            temperature=float(temperature),
+            top_k=int(top_k),
+            repetition_penalty=float(repetition_penalty),
+        )
+        return response_text
+    except Exception as e:
+        traceback.print_exc()
+        raise gr.Error(f"{type(e).__name__}: {e}")
 
 
 with gr.Blocks(title="MiniGPT V5 (35.85M Parameters)") as demo:
@@ -99,8 +103,4 @@ with gr.Blocks(title="MiniGPT V5 (35.85M Parameters)") as demo:
 
 
 if __name__ == "__main__":
-    launched = demo.launch(server_name="0.0.0.0", prevent_thread_lock=True)
-    gradio_app = getattr(demo, "app", None) or launched[0]
-    api_routes = [r for r in fastapi_app.router.routes if getattr(r, "path", "").startswith("/api")]
-    gradio_app.router.routes = api_routes + list(gradio_app.router.routes)
-    demo.block_thread()
+    demo.launch(server_name="0.0.0.0", show_error=True)
