@@ -1,7 +1,7 @@
 """
-Hugging Face Spaces (Gradio SDK - Free Tier) entrypoint for MiniGPT V5.
-Mounts a Gradio UI at '/' while preserving FastAPI endpoints '/api/health' and '/api/chat'
-so the Vercel React frontend can connect directly to this Space.
+Hugging Face Spaces (Gradio SDK + ZeroGPU) entrypoint for MiniGPT V5.
+Uses demo.launch() for full ZeroGPU compatibility while exposing
+FastAPI endpoints '/api/health' and '/api/chat' for the Vercel React frontend.
 """
 
 import os
@@ -15,25 +15,41 @@ PROJECT_ROOT = Path(__file__).resolve().parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+import asyncio
 import gradio as gr
-import uvicorn
+
+try:
+    import spaces
+except ImportError:
+    class _DummySpaces:
+        @staticmethod
+        def GPU(fn=None, **kwargs):
+            return fn if fn is not None else (lambda f: f)
+    spaces = _DummySpaces()
 
 from api.main import app as fastapi_app
 from api.model_service import model_service
 
+# Load MiniGPT V5 once at startup
+if not model_service.is_loaded:
+    model_service.load()
 
-async def gradio_chat(message: str, temperature: float, max_new_tokens: int, top_k: int, repetition_penalty: float):
+
+@spaces.GPU
+def gradio_chat(message: str, temperature: float, max_new_tokens: int, top_k: int, repetition_penalty: float):
     if not message or not message.strip():
         return "Please enter a prompt."
     if not model_service.is_loaded:
         model_service.load()
-    response_text, _ = await model_service.generate_text(
-        prompt=message.strip(),
-        model_version="v5",
-        max_new_tokens=int(max_new_tokens),
-        temperature=float(temperature),
-        top_k=int(top_k),
-        repetition_penalty=float(repetition_penalty),
+    response_text, _ = asyncio.run(
+        model_service.generate_text(
+            prompt=message.strip(),
+            model_version="v5",
+            max_new_tokens=int(max_new_tokens),
+            temperature=float(temperature),
+            top_k=int(top_k),
+            repetition_penalty=float(repetition_penalty),
+        )
     )
     return response_text
 
@@ -52,7 +68,9 @@ demo = gr.Interface(
     description="From-scratch GPT pretrained on Simple English Wikipedia (~80M tokens) and fine-tuned on 50k+ dialogues. API endpoints available at /api/health and /api/chat.",
 )
 
-app = gr.mount_gradio_app(fastapi_app, demo, path="/")
-
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=7860)
+    # Launch via Gradio (handles ZeroGPU + port binding automatically)
+    launched = demo.launch(server_name="0.0.0.0", prevent_thread_lock=True)
+    gradio_app = getattr(demo, "app", None) or launched[0]
+    gradio_app.include_router(fastapi_app.router)
+    demo.block_thread()
