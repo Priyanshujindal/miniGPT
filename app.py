@@ -5,7 +5,6 @@ while keeping a @spaces.GPU helper to satisfy ZeroGPU Space startup checks.
 Exposes /gradio_api/call/gradio_chat for the Vercel React frontend.
 """
 
-import asyncio
 import os
 import sys
 from pathlib import Path
@@ -42,7 +41,7 @@ def check_gpu():
     return "ZeroGPU ready"
 
 
-def gradio_chat(
+async def gradio_chat(
     message: str,
     temperature: float = 0.6,
     max_new_tokens: int = 80,
@@ -53,15 +52,13 @@ def gradio_chat(
         return "Please enter a prompt."
     if not model_service.is_loaded:
         model_service.load()
-    response_text, _ = asyncio.run(
-        model_service.generate_text(
-            prompt=message.strip(),
-            model_version="v5",
-            max_new_tokens=int(max_new_tokens),
-            temperature=float(temperature),
-            top_k=int(top_k),
-            repetition_penalty=float(repetition_penalty),
-        )
+    response_text, _ = await model_service.generate_text(
+        prompt=message.strip(),
+        model_version="v5",
+        max_new_tokens=int(max_new_tokens),
+        temperature=float(temperature),
+        top_k=int(top_k),
+        repetition_penalty=float(repetition_penalty),
     )
     return response_text
 
