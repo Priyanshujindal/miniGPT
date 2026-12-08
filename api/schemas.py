@@ -6,7 +6,7 @@ class ChatRequest(BaseModel):
     message: str = Field(..., description="Prompt text to continue from")
     model_version: Optional[str] = Field(
         default="v5",
-        description="Target model version: 'v5' (35.8M Wikipedia + SFT), 'v4_large' (12.3M parameters), 'v4' (3.7M transfer), or 'v3' (Storyteller)",
+        description="Target model version: 'v5' (35.85M Wikipedia + SFT)",
     )
     max_new_tokens: int = Field(
         default=100,

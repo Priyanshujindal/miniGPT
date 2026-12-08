@@ -22,11 +22,11 @@ WIKI_VAL_PATH = WIKI_DATA_DIR / "wikipedia_val.txt"
 WIKI_REPORT_PATH = WIKI_DATA_DIR / "dataset_report.json"
 
 # Stage 2: Instruction Fine-Tuning Dataset paths
-CONV_DATA_DIR = PROJECT_ROOT / "data" / "conversations_v4_large"
+CONV_DATA_DIR = PROJECT_ROOT / "data" / "conversations_v5"
 CONV_TRAIN_PATH = CONV_DATA_DIR / "train.jsonl"
 CONV_VAL_PATH = CONV_DATA_DIR / "validation.jsonl"
 
-# V5 Checkpoint and Log directories (strictly separate from v1, v2, v3, v4)
+# V5 Checkpoint and Log directories
 CHECKPOINT_DIR_V5 = PROJECT_ROOT / "checkpoints_tokenizer_v5"
 CHECKPOINT_DIR_V5_PRETRAIN = CHECKPOINT_DIR_V5 / "pretrain"
 CHECKPOINT_DIR_V5_SFT = CHECKPOINT_DIR_V5 / "sft"

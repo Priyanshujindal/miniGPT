@@ -10,7 +10,7 @@ import urllib.request
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-OUTPUT_DIR = PROJECT_ROOT / "data" / "conversations_v4_large"
+OUTPUT_DIR = PROJECT_ROOT / "data" / "conversations_v5"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 ALPACA_URL = "https://raw.githubusercontent.com/tatsu-lab/stanford_alpaca/main/alpaca_data.json"
@@ -67,7 +67,7 @@ def format_conversation(user_text, assistant_text, system_prompt=None):
 def main():
     random.seed(42)
     print("=" * 65)
-    print("BUILDING MINIGPT V4-LARGE DATASET (50,000+ SAMPLES)")
+    print("BUILDING MINIGPT V5 SFT DATASET (50,000+ SAMPLES)")
     print("=" * 65)
 
     alpaca_raw = download_alpaca()
@@ -139,7 +139,7 @@ def main():
             f.write(json.dumps(item, ensure_ascii=False) + "\n")
 
     report = {
-        "dataset_name": "MiniGPT-V4-Large-Conversations",
+        "dataset_name": "MiniGPT-V5-Conversations",
         "total_samples": len(conversations),
         "train_samples": len(train_data),
         "val_samples": len(val_data),

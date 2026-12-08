@@ -10,7 +10,7 @@ from tokenizers import Tokenizer, decoders, models, normalizers, pre_tokenizers,
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 WIKI_TRAIN_PATH = PROJECT_ROOT / "data" / "wikipedia_v5" / "wikipedia_train.txt"
-CONV_TRAIN_PATH = PROJECT_ROOT / "data" / "conversations_v4_large" / "train.jsonl"
+CONV_TRAIN_PATH = PROJECT_ROOT / "data" / "conversations_v5" / "train.jsonl"
 
 TOKENIZER_OUTPUT_PATH = PROJECT_ROOT / "data" / "tokenizer" / "bpe_tokenizer_v5.json"
 REPORT_OUTPUT_PATH = PROJECT_ROOT / "data" / "tokenizer" / "tokenizer_v5_report.json"

@@ -10,24 +10,10 @@ web/
 
 # Raw training datasets (not needed at inference time)
 data/wikipedia_v5/
-data/conversations_v4/
-data/conversations_v4_large/
-data/raw/
-data/processed/
+data/conversations_v5/
 
-# Older model checkpoints and logs
-checkpoints/
-checkpoints_v2/
-checkpoints_tokenizer_v2/
-checkpoints_tokenizer_v3/
-checkpoints_tokenizer_v4/
-checkpoints_tokenizer_v4_large/
+# Training checkpoints and logs (keep only v5_inference.pt)
 checkpoints_tokenizer_v5/pretrain/
 checkpoints_tokenizer_v5/sft/best.pt
 checkpoints_tokenizer_v5/sft/latest.pt
-logs/
-logs_tokenizer_v2/
-logs_tokenizer_v3/
-logs_tokenizer_v4/
-logs_tokenizer_v4_large/
 logs_tokenizer_v5/

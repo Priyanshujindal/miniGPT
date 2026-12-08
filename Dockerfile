@@ -21,9 +21,6 @@ COPY --chown=user api/ ./api/
 COPY --chown=user model/ ./model/
 COPY --chown=user generation/ ./generation/
 COPY --chown=user training/config_v5.py ./training/config_v5.py
-COPY --chown=user training/config_v4_large.py ./training/config_v4_large.py
-COPY --chown=user training/config_v4.py ./training/config_v4.py
-COPY --chown=user training/config_v3.py ./training/config_v3.py
 RUN touch ./training/__init__.py
 
 # Copy V5 tokenizer & lightweight inference checkpoint (~68.4 MB)
