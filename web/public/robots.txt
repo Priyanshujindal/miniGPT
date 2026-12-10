@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mini-gpt-psi-nine.vercel.app/sitemap.xml
