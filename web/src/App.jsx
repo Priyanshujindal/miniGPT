@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Menu, Sliders, Bot, Plus, Loader2 } from 'lucide-react';
+import { Analytics } from '@vercel/analytics/react';
 import Sidebar from './components/Sidebar.jsx';
 import WelcomeScreen from './components/WelcomeScreen.jsx';
 import ChatMessage from './components/ChatMessage.jsx';
@@ -352,6 +353,9 @@ export default function App() {
         onSave={(newSettings) => setSettings(newSettings)}
         onReset={() => setSettings(DEFAULT_SETTINGS)}
       />
+
+      {/* Vercel Web Analytics */}
+      <Analytics />
     </div>
   );
 }
